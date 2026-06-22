@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Dota 2 Meta Analyzer — Premium Edition</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="nav-bar">
+    <div class="nav-logo">DOTA<span>BUFF</span> META</div>
+    <div class="nav-status">
+        <span>Патч: <strong style="color: #fff;">7.41a</strong></span>
+        <div class="status-badge">
+            <div class="status-dot"></div>
+            <span>База данных активна</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="page-header">
+        <h1>Герои и Метаанализ патча 7.41a</h1>
+        <div class="subtitle">Интерактивная статистика, автоматический поиск, сборки предметов, синергия и актуальные контрпики.</div>
+    </div>
+
+    <div class="two-columns">
+        <div class="sidebar">
+            <div class="panel">
+                <div class="panel-header">
+                    <span>Рейтинг героев</span>
+                </div>
+                <div class="panel-content" style="padding: 12px;">
+                    
+                    <div class="search-container">
+                        <input type="text" id="heroSearchInput" class="search-input" placeholder="Поиск героя по названию...">
+                    </div>
+
+                    <div class="role-tabs" id="categoryTabs">
+                        <button class="tab-btn active" data-category="all">Все</button>
+                        <button class="tab-btn" data-category="carry">Керри</button>
+                        <button class="tab-btn" data-category="mid">Мид</button>
+                        <button class="tab-btn" data-category="offlane">Хард</button>
+                        <button class="tab-btn" data-category="support">Сапп</button>
+                    </div>
+
+                    <div class="scrollable-table">
+                        <table class="db-table">
+                            <thead>
+                                <tr>
+                                    <th>Герой</th>
+                                    <th style="text-align: right;">Винрейт</th>
+                                </tr>
+                            </thead>
+                            <tbody id="heroListContainer"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="panel" id="detailsCard">
+                <div class="panel-header" id="detailHeroName">
+                    <span>Аналитика героя</span>
+                </div>
+                <div class="panel-content" id="detailContent">
+                    <div class="empty-state">
+                        Выберите героя из списка слева, чтобы открыть подробную статистику матча, сборки предметов и контрпики.
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <span>Тренды текущего патча (Meta Insights)</span>
+                </div>
+                <div class="panel-content">
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="flex: 1; min-width: 150px;">
+                            <div class="section-title">Лидеры патча</div>
+                            <div class="badge-list" id="trendsHeroesContainer"></div>
+                        </div>
+                        <div style="flex: 1; min-width: 150px;">
+                            <div class="section-title">Популярные предметы</div>
+                            <div class="items-flex" id="trendsItemsContainer"></div>
+                        </div>
+                    </div>
+                    <div class="db-note">
+                        <strong>Сводка меты:</strong> В текущих реалиях доминируют керри дальнего боя (Clinkz, Shadow Fiend) и мобильные мидеры. В качестве противодействия рекомендуется использовать иллюзионистов (Phantom Lancer, Naga Siren) или сейв-механики (Oracle, Tusk).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    Данные основаны на симуляции статистики Dotabuff для версий 7.41a / 7.40c. Изображения предметов и героев предоставлены Valve Corporation via Steam CDN.
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
